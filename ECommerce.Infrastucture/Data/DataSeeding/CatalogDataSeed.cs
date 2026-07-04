@@ -16,24 +16,32 @@ namespace ECommerce.Infrastucture.Data.DataSeeding
     {
         public async Task SeedDataAsync(CancellationToken ct = default)
         {
-            var pendingMigrations = await dbContext.Database.GetPendingMigrationsAsync();
-            if (pendingMigrations.Any())
-                await dbContext.Database.MigrateAsync(); //Update Database
-
-            //Path
-            var rootPath = Path.Combine(AppContext.BaseDirectory, "DataSeed");
-
-            await SeedDataIfEmptyAsync<ProductBrand, int>(rootPath, "brands.json", ct);
-            await SeedDataIfEmptyAsync<ProductType, int>(rootPath, "types.json", ct);
-            await SeedDataIfEmptyAsync<Product, int>(rootPath, "products.json", ct);
-
-            var result = await dbContext.SaveChangesAsync(ct);
-            if (result > 0)
+            try
             {
-                logger.LogInformation($"Seeded data to the database successfully. , {result} rows affected");
+                var pendingMigrations = await dbContext.Database.GetPendingMigrationsAsync();
+                if (pendingMigrations.Any())
+                    await dbContext.Database.MigrateAsync(); //Update Database
+
+                //Path
+                var rootPath = Path.Combine(AppContext.BaseDirectory, "DataSeed");
+
+                await SeedDataIfEmptyAsync<ProductBrand, int>(rootPath, "brands.json", ct);
+                await SeedDataIfEmptyAsync<ProductType, int>(rootPath, "types.json", ct);
+                await SeedDataIfEmptyAsync<Product, int>(rootPath, "products.json", ct);
+
+                var result = await dbContext.SaveChangesAsync(ct);
+                if (result > 0)
+                {
+                    logger.LogInformation($"Seeded data to the database successfully. , {result} rows affected");
+                }
+                else
+                    logger.LogInformation("No data was seeded to the database.");
             }
-            else
-                logger.LogInformation("No data was seeded to the database.");
+            catch (Exception ex)
+            {
+
+                logger.LogError(ex.Message);
+            }
 
         }
         
