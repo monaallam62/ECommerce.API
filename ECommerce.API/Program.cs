@@ -1,4 +1,5 @@
 
+using ECommerce.Application;
 using ECommerce.Infrastucture;
 using System.Threading.Tasks;
 
@@ -14,6 +15,7 @@ namespace ECommerce.API
 
             builder.Services.AddControllers();
             builder.Services.AddInfrastructureService(builder.Configuration);
+            builder.Services.AddApplicationServices();
 
 
 
