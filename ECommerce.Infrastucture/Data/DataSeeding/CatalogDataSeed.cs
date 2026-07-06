@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Infrastucture.Data.DataSeeding
 {
-    public class CatalogDataSeed(StoreDbContext dbContext, ILogger logger) : IDataSeeder
+    public class CatalogDataSeed(StoreDbContext dbContext) : IDataSeeder
     {
         public async Task SeedDataAsync(CancellationToken ct = default)
         {
@@ -32,15 +32,20 @@ namespace ECommerce.Infrastucture.Data.DataSeeding
                 var result = await dbContext.SaveChangesAsync(ct);
                 if (result > 0)
                 {
-                    logger.LogInformation($"Seeded data to the database successfully. , {result} rows affected");
+                    //logger.LogInformation($"Seeded data to the database successfully. , {result} rows affected");
+                    Console.WriteLine($"Successded");
                 }
                 else
-                    logger.LogInformation("No data was seeded to the database.");
+                    //logger.LogInformation("No data was seeded to the database.");
+                    Console.WriteLine($"Failed To Seed Data");
+
             }
+
             catch (Exception ex)
             {
 
-                logger.LogError(ex.Message);
+                Console.WriteLine(ex.Message);
+
             }
 
         }
