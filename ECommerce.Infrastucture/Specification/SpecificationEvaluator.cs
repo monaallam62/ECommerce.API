@@ -16,15 +16,16 @@ namespace ECommerce.Infrastucture.Specification
             //1)EntryPoint
             var query = entrypoint;
             ////2)Where()
-            ////3)Include()
-            //if (spec.IncludeExpressions.Any())
-            //{
-            //    foreach (var expression in spec.IncludeExpressions)
-            //    {
-            //        query = query.Include(expression);
-            //    }
-            //}
-             query = spec.IncludeExpressions.Aggregate(query, (current, nextExp) => current.Include(nextExp));
+            if(spec.Criteria != null)
+            {
+                query = query.Where(spec.Criteria);
+            }
+
+            //3)Include()
+            //dbContext.Set<TEntity>().where().Include(.....)
+
+
+            query = spec.IncludeExpressions.Aggregate(query, (current, nextExp) => current.Include(nextExp));
             return query;
         }
     }

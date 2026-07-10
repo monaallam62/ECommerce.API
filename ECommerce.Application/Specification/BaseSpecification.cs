@@ -12,9 +12,16 @@ namespace ECommerce.Application.Specification
     public class BaseSpecification<TEntity, TKey> : ISpecification<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
         public ICollection<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = [];
+
+        public Expression<Func<TEntity, bool>> Criteria { get; private set; }
+
         protected void AddInclude(Expression<Func<TEntity, object>> include)
         {
             IncludeExpressions.Add(include);
+        }
+        public BaseSpecification(Expression<Func<TEntity, bool>> critreria)
+        {
+            Criteria = critreria;
         }
     }
 }

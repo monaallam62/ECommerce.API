@@ -27,6 +27,12 @@ namespace ECommerce.Infrastucture.Repostitories
         public async Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default)
         => await dbContext.Set<TEntity>().FindAsync(id , ct);
 
+        public async Task<TEntity?> GetByIdAsync(ISpecification<TEntity, TKey> spec, CancellationToken ct = default)
+        {
+            var query = SpecificationEvaluator.CreateQuery(dbContext.Set<TEntity>(), spec);
+            return await query.FirstOrDefaultAsync();
+        }
+
         public void Remove(TEntity entity)
          => dbContext.Set<TEntity>().Remove(entity);
 
