@@ -14,5 +14,6 @@ namespace ECommerce.Domain.Contracts
         void Remove(TEntity entity);
         Task<TEntity?> GetByIdAsync(TKey id, CancellationToken cancellationToken = default);
         Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity,TKey> Spec,CancellationToken cancellationToken = default);
     }
 }
