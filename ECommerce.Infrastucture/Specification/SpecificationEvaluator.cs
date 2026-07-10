@@ -26,6 +26,22 @@ namespace ECommerce.Infrastucture.Specification
 
 
             query = spec.IncludeExpressions.Aggregate(query, (current, nextExp) => current.Include(nextExp));
+
+            //4)orderBy()
+            if(spec.OrderBy != null)
+            {
+                query = query.OrderBy(spec.OrderBy);
+            }
+            else if(spec.OrderByDecending != null)
+            {
+                query = query.OrderByDescending(spec.OrderByDecending);
+            }
+
+            //5. Pagination
+            if(spec.IsPaginated)
+            {
+                query = query.Skip(spec.Skip).Take(spec.Take);
+            }
             return query;
         }
     }

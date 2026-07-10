@@ -23,5 +23,34 @@ namespace ECommerce.Application.Specification
         {
             Criteria = critreria;
         }
+
+        public Expression<Func<TEntity, object>> OrderBy { get; private set; }
+
+        public Expression<Func<TEntity, object>> OrderByDecending { get; private set; }
+
+        protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExp)
+        {
+            OrderBy = orderByExp;
+        }
+
+        protected void AddOrderByDesc(Expression<Func<TEntity, object>> orderByExpDesc)
+        {
+            OrderByDecending = orderByExpDesc;
+        }
+
+        public int Skip { get; private set; }
+
+        public int Take { get; private set; }
+
+        public bool IsPaginated { get; private set; }
+
+        protected void ApplyPagination(int pageSize, int pageIndex)
+        {
+            IsPaginated = true;
+            Skip = pageIndex;
+            Take = ( pageIndex -1 )* pageSize;
+        }
+
+
     }
 }
