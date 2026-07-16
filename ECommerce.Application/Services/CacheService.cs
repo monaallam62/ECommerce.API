@@ -20,9 +20,12 @@ namespace ECommerce.Application.Services
         public async Task<string?> GetDataAsync(string cachKey, CancellationToken ct = default)
             => await _cacheRepo.GetAsync(cachKey, ct);
 
-        public async Task SetDataAsync(string cacheKey, string cacheValue, TimeSpan? TimeToLive = null, CancellationToken ct = default)
+        public async Task SetDataAsync(string cacheKey, object cacheValue, TimeSpan? TimeToLive = null, CancellationToken ct = default)
         {
-            var jsonValue = JsonSerializer.Serialize(cacheValue);
+            var jsonValue = JsonSerializer.Serialize(cacheValue , new JsonSerializerOptions()
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+            });
             await _cacheRepo.SetAsync(cacheKey, jsonValue, TimeToLive, ct);
         }
     }
