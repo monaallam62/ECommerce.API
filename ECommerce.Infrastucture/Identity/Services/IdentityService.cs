@@ -1,5 +1,6 @@
 ﻿using ECommerce.Application.Common;
 using ECommerce.Application.Contracts;
+using ECommerce.Application.DTOs.IdentityDtos;
 using ECommerce.Infrastucture.Identity.Entities;
 using Microsoft.AspNetCore.Identity;
 using System;
@@ -27,14 +28,42 @@ namespace ECommerce.Infrastucture.Identity.Services
                 return Result<bool>.Ok(await _userManager.CheckPasswordAsync(user, password));
         }
 
+        public async Task<Result<IdentityUserResult>> CreateUserAsync(RegisterDto registerDto, CancellationToken ct = default)
+        {
+            var user = new ApplicationUser()
+            {
+                Email = registerDto.Email,
+                PhoneNumber = registerDto.PhoneNumber,
+                DisplayName = registerDto.DisplayName,
+                UserName = registerDto.UserName,
+            };
+            var result =await _userManager.CreateAsync(user, registerDto.Password);
+            if (!result.Succeeded)
+            {
+                var errors = result.Errors.Select(E =>new Error(E.Code, E.Description)).ToList();
+                return Result<IdentityUserResult>.Fail(errors);
+            }
+            return Result<IdentityUserResult>.Ok(new IdentityUserResult(user.Id, user.DisplayName, user.Email, user.UserName));
+        }
+
         public async Task<Result<IdentityUserResult>> FindByEmailAsync(string email, CancellationToken ct = default)
         {
             var user = await _userManager.FindByEmailAsync(email);
             if (user == null)
                 return Result<IdentityUserResult>.Fail(Error.NotFound("NotFoundError", "User not found."));
             else
-                return Result<IdentityUserResult>.Ok(new IdentityUserResult( user.Id , user.DisplayName , user.Email , user.UserName)s);
+                return Result<IdentityUserResult>.Ok(new IdentityUserResult( user.Id , user.DisplayName , user.Email , user.UserName));
+
             
+        }
+
+        public async Task<Result<IReadOnlyList<string>>> GetUserRoles(string email, CancellationToken ct = default)
+        {
+            var user = await _userManager.FindByEmailAsync (email);
+            if (user == null)
+                return Result<IReadOnlyList<string>>.Fail(Error.NotFound("NotFount", "User Not Found"));
+            var roles = await _userManager.GetRolesAsync(user);
+            return Result<IReadOnlyList<string>>.Ok(roles.ToList());
         }
     }
 }
