@@ -12,7 +12,7 @@ namespace ECommerce.API
             var seeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Catalog");
             var IdentitySeeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Identity");
             await seeder.SeedDataAsync();
-            await IdentitySeeder.SeedDataAsync();s
+            await IdentitySeeder.SeedDataAsync();
             return app;
         }
     }
