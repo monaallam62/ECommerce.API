@@ -35,7 +35,7 @@ namespace ECommerce.Infrastucture.Data.DataSeeding
                 await SeedDataIfEmptyAsync<ProductBrand, int>(seedRoot, "brands.json", ct);
                 await SeedDataIfEmptyAsync<ProductType, int>(seedRoot, "types.json", ct);
                 await SeedDataIfEmptyAsync<Product, int>(seedRoot, "products.json", ct);
-                await SeedDataIfEmptyAsync<DeliveryMethod, int>(seedRoot, "delivery.json", ct);
+                await SeedDataIfEmptyAsync<DeliveryMethod, int>(seedRoot, "delivery.json",ct);
 
                 var result = await _dbContext.SaveChangesAsync(ct);
                 if (result > 0)
