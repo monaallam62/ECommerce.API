@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using ECommerce.Application.Common;
-using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.BasketDtos;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities;
