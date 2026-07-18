@@ -1,7 +1,9 @@
 
 using ECommerce.Application;
 using ECommerce.Infrastucture;
+using ECommerce.Infrastucture.Identity.Services;
 using System.Threading.Tasks;
+using static ECommerce.Infrastucture.Identity.Services.TokenService;
 
 namespace ECommerce.API
 {
@@ -17,7 +19,8 @@ namespace ECommerce.API
             builder.Services.AddInfrastructureService(builder.Configuration);
             builder.Services.AddApplicationServices();
 
-
+            //builder.Services.Configure<UrlSetting>(builder.Configuration.GetSection("UrlSettings"));
+            builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JWT"));
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();

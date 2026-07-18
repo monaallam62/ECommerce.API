@@ -1,5 +1,6 @@
 ﻿using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities;
+using ECommerce.Domain.Entities.Orders;
 using ECommerce.Domain.Entities.Products;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -12,24 +13,31 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Infrastucture.Data.DataSeeding
 {
-    public class CatalogDataSeed(StoreDbContext dbContext) : IDataSeeder
+    public class CatalogDataSeed : IDataSeeder
     {
+        private readonly StoreDbContext _dbContext;
+
+        public CatalogDataSeed(StoreDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
         public async Task SeedDataAsync(CancellationToken ct = default)
         {
             try
             {
-                var pendingMigrations = await dbContext.Database.GetPendingMigrationsAsync();
+                var pendingMigrations = await _dbContext.Database.GetPendingMigrationsAsync();
                 if (pendingMigrations.Any())
-                    await dbContext.Database.MigrateAsync(); //Update Database
+                    await _dbContext.Database.MigrateAsync(); //Update Database
 
                 //Path
-                var rootPath = Path.Combine(AppContext.BaseDirectory, "DataSeed");
+                var seedRoot = Path.Combine(AppContext.BaseDirectory, "DataSeed");
 
-                await SeedDataIfEmptyAsync<ProductBrand, int>(rootPath, "brands.json", ct);
-                await SeedDataIfEmptyAsync<ProductType, int>(rootPath, "types.json", ct);
-                await SeedDataIfEmptyAsync<Product, int>(rootPath, "products.json", ct);
+                await SeedDataIfEmptyAsync<ProductBrand, int>(seedRoot, "brands.json", ct);
+                await SeedDataIfEmptyAsync<ProductType, int>(seedRoot, "types.json", ct);
+                await SeedDataIfEmptyAsync<Product, int>(seedRoot, "products.json", ct);
+                await SeedDataIfEmptyAsync<DeliveryMethod, int>(seedRoot, "delivery.json",ct);
 
-                var result = await dbContext.SaveChangesAsync(ct);
+                var result = await _dbContext.SaveChangesAsync(ct);
                 if (result > 0)
                 {
                     //logger.LogInformation($"Seeded data to the database successfully. , {result} rows affected");
@@ -54,7 +62,7 @@ namespace ECommerce.Infrastucture.Data.DataSeeding
         //Method to read data from Json
         private async Task SeedDataIfEmptyAsync<T, TKey>(string rootPath, string fileName, CancellationToken ct) where T : BaseEntity<TKey>
         {
-            if (await dbContext.Set<T>().AnyAsync())
+            if (await _dbContext.Set<T>().AnyAsync())
             {
                 return;
             }
@@ -70,7 +78,7 @@ namespace ECommerce.Infrastucture.Data.DataSeeding
             var fileStream = File.OpenRead(filePath);
             var items = await JsonSerializer.DeserializeAsync<List<T>>(fileStream);
             if (items?.Any() ?? false)
-                dbContext.Set<T>().AddRange(items);
+                _dbContext.Set<T>().AddRange(items);
         }
     }
 }

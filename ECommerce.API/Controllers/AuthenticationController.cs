@@ -15,5 +15,11 @@ namespace ECommerce.API.Controllers
         [HttpPost("login")]
         public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
         => ToActionResult(await _authService.LoginAsync(loginDto));
+
+        [HttpPost("register")]
+        public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto , CancellationToken ct = default)
+        { 
+            return ToActionResult(await _authService.RegisterAsync(registerDto,ct));
+        }
     }
 }

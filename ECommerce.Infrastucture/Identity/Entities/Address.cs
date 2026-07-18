@@ -14,7 +14,7 @@ namespace ECommerce.Infrastucture.Identity.Entities
         public string Counrty { get; set; } = default!;
         public string FirstName { get; set; } = default!;
         public string LastName { get; set; } = default!;
-        public ApplicationUser User { get; set; } 
-        public string UserId { get; set; } 
+        public ApplicationUser User { get; set; }
+        public string UserId { get; set; } = default!;
     }
 }
