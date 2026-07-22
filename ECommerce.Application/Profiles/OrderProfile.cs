@@ -22,8 +22,9 @@ namespace ECommerce.Application.Profiles
             CreateMap<OrderItem, OrderItemDto>()
                 .ForMember(X => X.ProductId, o => o.MapFrom(X => X.Product.ProductId))
                 .ForMember(X => X.ProductName, o => o.MapFrom(X => X.Product.ProductName))
-                .ForMember(X => X.ProductName, o => o.MapFrom(X => X.Product.ProductName));
+                .ForMember(X => X.PictureUrl, o => o.MapFrom<OrderPictureUrlResolver>());
 
+            CreateMap<DeliveryMethod, DeliveryMethodDto>();
         }
     }
 }

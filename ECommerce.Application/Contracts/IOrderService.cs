@@ -12,5 +12,9 @@ namespace ECommerce.Application.Contracts
     {
         //Create Order
         Task<Result<OrderToReturnDto>> CreateOrderAsync(OrderDto orderDto, string email, CancellationToken ct = default);
+        Task<Result<IReadOnlyList<OrderToReturnDto>>> GetAllOrderForSpecificUser(string email , CancellationToken ct = default);
+        Task<Result<OrderToReturnDto>> GetOrderByIdAndEmailUserAsync(Guid id , string email , CancellationToken ct = default);
+        Task<Result<IReadOnlyList<DeliveryMethodDto>>> GetDeliveryMethodAsync(CancellationToken ct = default);
+
     }
 }

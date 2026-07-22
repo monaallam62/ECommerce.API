@@ -88,5 +88,40 @@ namespace ECommerce.Application.Services
             }
 
         }
+
+        public async Task<Result<IReadOnlyList<OrderToReturnDto>>> GetAllOrderForSpecificUser(string email, CancellationToken ct = default)
+        {
+            var orders =await unitOfWork.GetRepository<Order, Guid>().GetAllAsync(new OrderSpecification(email) , ct);
+            if (orders.Any())
+            {
+                return Result<IReadOnlyList<OrderToReturnDto>>.Ok(mapper.Map<IReadOnlyList<OrderToReturnDto>>(orders));
+            }
+            else
+            {
+                return Result<IReadOnlyList<OrderToReturnDto>>.Fail(Error.NotFound());
+            }
+        }
+
+        public async Task<Result<IReadOnlyList<DeliveryMethodDto>>> GetDeliveryMethodAsync(CancellationToken ct = default)
+        {
+            var deliverMethods = await unitOfWork.GetRepository<DeliveryMethod , int>().GetAllAsync(ct);
+            if (deliverMethods.Any())
+                return Result<IReadOnlyList<DeliveryMethodDto>>.Ok(mapper.Map<IReadOnlyList<DeliveryMethodDto>>(deliverMethods));
+            else
+                return Result<IReadOnlyList<DeliveryMethodDto>>.Fail(Error.NotFound("Not Found", "Delivery Methods Not Found"));
+        }
+
+        public async Task<Result<OrderToReturnDto>> GetOrderByIdAndEmailUserAsync(Guid id,string email, CancellationToken ct = default)
+        {
+            var order = await unitOfWork.GetRepository<Order, Guid>().GetByIdAsync(new OrderSpecification(id, email), id , ct);
+            if (order == null)
+            {
+                return Result<OrderToReturnDto>.Fail(Error.NotFound());
+            }
+            else
+            {
+                return Result<OrderToReturnDto>.Ok(mapper.Map<OrderToReturnDto>(order));
+            }
+        }
     }
 }
