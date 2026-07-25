@@ -5,6 +5,7 @@ using ECommerce.Infrastucture.Data.DataSeeding;
 using ECommerce.Infrastucture.Identity.Data;
 using ECommerce.Infrastucture.Identity.Entities;
 using ECommerce.Infrastucture.Identity.Services;
+using ECommerce.Infrastucture.Payments;
 using ECommerce.Infrastucture.Repostitories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -48,6 +49,7 @@ namespace ECommerce.Infrastucture
                 .AddEntityFrameworkStores<StoreIdentityDbContext>();
             services.AddScoped<IIdentityService, IdentityService>();
             services.AddScoped<ITokenService, TokenService>();
+            services.AddScoped<IPaymentGatway, StripPaymentGateway>();
 
             var jwtSettings = configuration.GetSection("JWT").Get<JwtSettings>()
                 ?? throw new InvalidOperationException("JWT Settings Empty!"); 
