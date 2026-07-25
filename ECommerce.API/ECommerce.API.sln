@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.Domain", "..\ECom
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.Infrastucture", "..\ECommerce.Infrastucture\ECommerce.Infrastucture.csproj", "{EB723567-0952-4F17-A0D7-B6A6027100C6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdminDashboard", "..\AdminDashboard\AdminDashboard.csproj", "{FDF082E9-BD4F-4060-88A8-8A183C54E659}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{EB723567-0952-4F17-A0D7-B6A6027100C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EB723567-0952-4F17-A0D7-B6A6027100C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EB723567-0952-4F17-A0D7-B6A6027100C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FDF082E9-BD4F-4060-88A8-8A183C54E659}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FDF082E9-BD4F-4060-88A8-8A183C54E659}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FDF082E9-BD4F-4060-88A8-8A183C54E659}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FDF082E9-BD4F-4060-88A8-8A183C54E659}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

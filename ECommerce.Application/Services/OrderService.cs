@@ -39,7 +39,7 @@ namespace ECommerce.Application.Services
             var orderItems = new List<OrderItem>(basket.Items.Count);
             var ProductIds = basket.Items.Select(X => X.Id).ToHashSet();
             var products = ( await unitOfWork.GetRepository<Product, int>()
-                .GetAllAsync(new ProductWithSpecification(ProductIds), ct)).ToDictionary(X => X.Id);
+                .GetAllAsync(new ProductWithIdSpecification(ProductIds), ct)).ToDictionary(X => X.Id);
 
             foreach (var item in basket.Items)
             {

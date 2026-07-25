@@ -50,7 +50,7 @@ namespace ECommerce.Application.Services
         public async Task<Result<ProductDto>> GetProductByIdAsync(int id, CancellationToken ct = default)
         {
             var Spec = new ProductWithBrandAndTypeSpec(id);
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spec, ct);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spec,id,ct);
             if (product == null)
                 return Result<ProductDto>.Fail(Error.NotFound("Product.NotFound", $"Product With Id {id} Not Found"));
             return Result<ProductDto>.Ok(_mapper.Map<ProductDto>(product));

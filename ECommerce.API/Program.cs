@@ -1,5 +1,5 @@
-
 using ECommerce.Application;
+using ECommerce.Application.Common;
 using ECommerce.Application.Profiles;
 using ECommerce.Infrastucture;
 using ECommerce.Infrastucture.Identity.Services;
@@ -22,6 +22,7 @@ namespace ECommerce.API
 
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JWT"));
+            builder.Services.Configure<PaymentGatwaySettings>(builder.Configuration.GetSection("Stripe"));
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
@@ -32,6 +33,12 @@ namespace ECommerce.API
             var app = builder.Build();
             await app.SeedAndMigrateDataAsync();
 
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
+                    Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
+            }); 
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

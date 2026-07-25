@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Application.Specification
 {
-    public class ProductWithSpecification : BaseSpecification<Product, int>
+    public class ProductWithIdSpecification : BaseSpecification<Product, int>
     {
-        public ProductWithSpecification(HashSet<int> ProductIds):base(P => ProductIds.Contains(P.Id))
+        public ProductWithIdSpecification(HashSet<int> ProductIds):base(P => ProductIds.Contains(P.Id))
         {
             
         }
